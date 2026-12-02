@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+const { createBooking, getMyBookings, getReceivedBookings, getBookingById, approveBooking, rejectBooking, checkoutBooking, returnBooking, cancelBooking, getAllBookings } = require('../controllers/bookingController');
+const { protect } = require('../middleware/auth');
+const { allow } = require('../middleware/roleCheck');
+router.post('/', protect, createBooking);
+router.get('/my', protect, getMyBookings);
+router.get('/received', protect, allow('club_manager', 'super_admin'), getReceivedBookings);
+router.get('/all', protect, allow('super_admin'), getAllBookings);
+router.get('/:id', protect, getBookingById);
+router.patch('/:id/approve', protect, allow('club_manager', 'super_admin'), approveBooking);
+router.patch('/:id/reject', protect, allow('club_manager', 'super_admin'), rejectBooking);
+router.patch('/:id/checkout', protect, allow('club_manager', 'super_admin'), checkoutBooking);
+router.patch('/:id/return', protect, allow('club_manager', 'super_admin'), returnBooking);
+router.patch('/:id/cancel', protect, cancelBooking);
+module.exports = router;
