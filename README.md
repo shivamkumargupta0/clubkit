@@ -1,6 +1,14 @@
 # ClubKit — Campus Equipment & Society Gear Registry
 
-ClubKit is a full-stack web application designed to streamline how college clubs, societies, and students manage, discover, and borrow shared campus equipment.
+ClubKit is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application designed to streamline how college clubs, societies, and students manage, discover, and borrow shared campus equipment with JWT authentication and Role-Based Access Control (RBAC).
+
+## Table of Contents
+- [A. Problem Statement](#a-problem-statement)
+- [B. Solution & Technology Stack](#b-solution--technology-stack)
+- [C. How to Run the Application](#c-how-to-run-the-application)
+- [D. Actors / User Roles](#d-actors--user-roles)
+- [E. Actor-Wise API Documentation](#e-actor-wise-api-documentation)
+- [Project Folder Structure](#project-folder-structure)
 
 ---
 
@@ -314,4 +322,44 @@ Authentication: Protected routes require a valid JWT token (via `Authorization: 
     "role": "club_manager"
   }
 }
+```
+
+---
+
+## Project Folder Structure
+
+```text
+clubkit/
+├── package.json                 # Root scripts (install:all, build, start, seed, deploy:local)
+├── README.md                    # Complete project documentation (Sections A–E & structure)
+├── vercel.json                  # Vercel deployment configuration
+├── render.yaml                  # Render deployment configuration
+├── api/                         # Serverless API entry point (for Vercel)
+├── server/                      # Express.js Backend
+│   ├── .env.example             # Environment variable template
+│   ├── package.json
+│   ├── server.js                # Entry point: DB connection, middleware, routes, static serving
+│   ├── config/                  # Database connection setup
+│   ├── controllers/             # Route handlers (auth, users, clubs, equipment, bookings, maintenance, analytics, notifications)
+│   ├── data/                    # Static/initial data helpers
+│   ├── middleware/              # JWT protect, RBAC allow(), and centralized errorHandler
+│   ├── models/                  # Mongoose schemas (User, Club, Equipment, Booking, Maintenance, Notification, ActivityLog, Settings)
+│   ├── routes/                  # Express API route definitions
+│   ├── seed/                    # Database seeding script (seed.js)
+│   ├── uploads/                 # Uploaded club logos & equipment images
+│   └── utils/                   # Utility helpers
+└── client/                      # React + Vite Frontend
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js           # Vite + Tailwind CSS configuration
+    └── src/
+        ├── App.jsx              # Router & role-protected routes
+        ├── main.jsx
+        ├── index.css
+        ├── components/          # Reusable UI components
+        ├── context/             # Global Auth/App context
+        ├── dashboards/          # Role-specific dashboards (Student, Club Manager, Super Admin)
+        ├── layouts/             # Page layout wrappers
+        ├── pages/               # Application pages (Catalog, Bookings, Clubs, Login, Register, etc.)
+        └── services/            # Axios API client & service functions
 ```
